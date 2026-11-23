@@ -1,0 +1,65 @@
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# ---------- Secrets & credentials ----------
+.env
+.env.*
+!.env.example
+*cookies*.txt
+*.jks
+*.keystore
+key.properties
+*.pem
+*.p12
+google-services.json
+GoogleService-Info.plist
+
+# ---------- Archives & release binaries ----------
+*.zip
+*.apk
+*.aab
+*.ipa
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- Node / Next.js / NestJS ----------
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------- Flutter / Dart ----------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+app/build/
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/android/.gradle/
+app/android/local.properties
+app/android/**/GeneratedPluginRegistrant.java
+app/android/app/release/
+
+# ---------- Misc scratch ----------
+backend/scratch/
+
+# Production DB dumps (contain user data)
+backend/database.sql
+*.sql.gz
+!PRODUCTION_SECURITY_UPDATE.sql
