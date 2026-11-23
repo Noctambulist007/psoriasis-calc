@@ -1,0 +1,430 @@
+/* ================================================
+   Psoriasis Calculator — Animations & UX Effects
+   ================================================ */
+
+/* Step panel fade-in + slide-up on tab change */
+@keyframes calcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulsing glow ring for active/selected cards */
+@keyframes pulseGlow {
+  0%   { box-shadow: 0 0 0 0   rgba(22, 119, 255, 0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(22, 119, 255, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(22, 119, 255, 0); }
+}
+
+/* Footer bar slide-up on mount */
+@keyframes slideUpFooter {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Score counter number pop */
+@keyframes scorePop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ---- Utility Classes ---- */
+
+/* Wrap each calculator step panel in this */
+.calc-step-container {
+  animation: calcFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Card/tile interactive hover lift */
+.interactive-hover-card {
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s ease !important;
+}
+.interactive-hover-card:hover {
+  transform: translateY(-4px) scale(1.015) !important;
+  box-shadow: 0 10px 28px rgba(22, 119, 255, 0.18) !important;
+  border-color: #91caff !important;
+  z-index: 2;
+}
+
+/* Selected/active finger card */
+.finger-card-active {
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+/* Live footer bar */
+.calc-footer-bar {
+  animation: slideUpFooter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Numeric score pop when value changes */
+.score-pop {
+  animation: scorePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* BSA slider track gradient */
+.bsa-slider .ant-slider-track {
+  background: linear-gradient(90deg, #52c41a, #faad14, #ff4d4f) !important;
+}
+
+/* Step-header score badge */
+.step-score-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Smooth tab-panel transition */
+.ant-tabs-content-holder {
+  transition: opacity 0.28s ease;
+}
+
+/* Sticky footer score tags — subtle pill style */
+.footer-score-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.footer-score-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Calculate button pulse on ready state */
+.calc-btn-ready {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ================================================
+   Mobile & Responsive Adjustments
+   ================================================ */
+
+/* ---- Global safety net: never allow horizontal page scroll ---- */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Prevent iOS Safari auto-zoom on inputs (must stay >=16px on focus) */
+@media (max-width: 768px) {
+  input,
+  .ant-input,
+  .ant-input-number-input,
+  .ant-select-selector,
+  .ant-select-selection-search-input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* ---------- Page shell ---------- */
+  .calc-page-root {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-bottom: 120px !important;
+  }
+
+  /* ---------- Stepper header ---------- */
+  .ant-steps {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ant-steps-horizontal.ant-steps-label-horizontal .ant-steps-item-container {
+    padding: 4px 0 !important;
+  }
+
+  .ant-steps-item-title {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  .ant-steps-item-icon {
+    width: 26px !important;
+    height: 26px !important;
+    line-height: 24px !important;
+    font-size: 13px !important;
+  }
+
+  .ant-steps-item-tail {
+    top: 13px !important;
+  }
+
+  /* Vertical/compact steps get tighter spacing on small screens */
+  .ant-steps-vertical .ant-steps-item-title {
+    font-size: 13px !important;
+  }
+
+  /* ---------- Cards ---------- */
+  .ant-card-body {
+    padding: 16px 14px !important;
+  }
+
+  .ant-card-head {
+    padding: 0 14px !important;
+    min-height: 44px !important;
+  }
+
+  .ant-card-head-title {
+    font-size: 14px !important;
+    white-space: normal !important;
+    line-height: 1.3 !important;
+    padding: 10px 0 !important;
+  }
+
+  .ant-card-extra {
+    padding: 8px 0 !important;
+  }
+
+  /* Nested "inner" cards get a bit more breathing room removed */
+  .ant-card-type-inner .ant-card-head {
+    padding: 0 12px !important;
+  }
+  .ant-card-type-inner .ant-card-body {
+    padding: 12px 10px !important;
+  }
+
+  /* ---------- Tabs (PASI Head/Trunk/Arms/Legs) ---------- */
+  .ant-tabs-nav {
+    overflow-x: auto !important;
+  }
+  .ant-tabs-nav .ant-tabs-nav-list {
+    flex-wrap: nowrap !important;
+  }
+  .ant-tabs-tab {
+    font-size: 12.5px !important;
+    padding: 8px 10px !important;
+    white-space: nowrap;
+  }
+
+  /* ---------- PASI grade image selector ---------- */
+  .pasi-selector-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .pasi-selector-slider {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .pasi-grade-card-col {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  .pasi-area-row {
+    row-gap: 4px !important;
+  }
+
+  /* ---------- NAPSI finger selector grid ---------- */
+  .napsi-finger-col {
+    flex: 1 0 30% !important;
+    max-width: 33.33% !important;
+    min-width: 0 !important;
+  }
+
+  /* ---------- NAPSI quadrant widgets (matrix/bed) ---------- */
+  .napsi-quadrant-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    gap: 10px !important;
+  }
+
+  /* ---------- Sex selection row (Step 4) ---------- */
+  .sex-selection-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .sex-selection-row .ant-radio-button-wrapper {
+    font-size: 13px !important;
+    padding-inline: 12px !important;
+  }
+
+  /* ---------- Report page ---------- */
+  .report-header-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    text-align: left !important;
+  }
+  .report-header-patient {
+    text-align: left !important;
+    width: 100%;
+  }
+  .report-action-bar {
+    justify-content: stretch !important;
+  }
+  .report-download-btn {
+    width: 100% !important;
+  }
+
+  /* Wide comparison/reference tables get horizontal scroll instead of squeezing text */
+  .calc-table-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .calc-table-scroll .ant-table {
+    min-width: 480px;
+  }
+
+  /* ---------- Sticky live-score footer ---------- */
+  .calc-footer-bar {
+    padding: 8px 12px !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .calc-footer-bar-content {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .calc-footer-tags-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    justify-content: center !important;
+  }
+
+  .calc-footer-tags-row .ant-tag {
+    font-size: 11.5px !important;
+    padding: 2px 8px !important;
+    margin: 0 !important;
+  }
+
+  .calc-footer-action-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .calc-footer-action-btn .ant-btn {
+    width: 100% !important;
+  }
+
+  /* Push page content above the sticky footer + nav buttons */
+  .ant-form {
+    padding-bottom: 90px !important;
+  }
+
+  /* ---------- Form step navigation buttons on mobile ---------- */
+  .calc-nav-buttons-container {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .calc-nav-buttons-container .ant-btn {
+    width: 100% !important;
+    margin-left: 0 !important;
+    height: 44px !important;
+    font-size: 15px !important;
+  }
+
+  /* ---------- Touch target sizing for all interactive controls ---------- */
+  .ant-btn {
+    min-height: 36px;
+  }
+  .ant-btn-lg {
+    min-height: 44px;
+  }
+  .ant-switch {
+    min-width: 38px;
+  }
+
+  /* ---------- Modals ---------- */
+  .ant-modal {
+    max-width: calc(100vw - 24px) !important;
+    margin: 12px auto !important;
+    top: 24px !important;
+  }
+  .ant-modal-content {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small screens adjustments */
+  .calc-step-container {
+    padding: 0 !important;
+  }
+
+  .ant-typography h1, h1 {
+    font-size: 22px !important;
+  }
+
+  .ant-typography h2, h2 {
+    font-size: 19px !important;
+  }
+
+  .ant-typography h3, h3 {
+    font-size: 16px !important;
+  }
+
+  .ant-steps-item-title {
+    font-size: 11px !important;
+  }
+
+  /* Stack the 5 image-grade cards two-plus-clean-row instead of cramming */
+  .pasi-grade-card-col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  /* Finger cards: 3 per row still, but tighter */
+  .napsi-finger-col {
+    flex: 1 0 33.33% !important;
+    max-width: 33.33% !important;
+  }
+
+  .footer-score-tag,
+  .calc-footer-tags-row .ant-tag {
+    font-size: 10.5px !important;
+    padding: 2px 6px !important;
+  }
+
+  .ant-card-head-title {
+    font-size: 13px !important;
+  }
+
+  /* Report summary badge numbers shrink slightly so they don't wrap oddly */
+  .report-summary-tags .ant-typography {
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Very small phones (e.g. older/compact devices) */
+  .napsi-finger-col {
+    flex: 1 0 50% !important;
+    max-width: 50% !important;
+  }
+  .pasi-grade-card-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}

@@ -1,0 +1,233 @@
+/* ================================================
+   Psoriasis Calc — Guides / Blog Page Styles
+   ================================================ */
+
+/* ── Card animation ─────────────────────────────── */
+@keyframes guideCardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.guide-card {
+  animation: guideCardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: #ffffff;
+  border: 1px solid #e8e2da;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+.guide-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(22, 119, 255, 0.12);
+  border-color: #91caff;
+}
+
+/* ── Card internals ─────────────────────────────── */
+.guide-card-accent {
+  height: 4px;
+  border-radius: 0;
+}
+.guide-card-body {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.guide-card-footer {
+  padding: 12px 22px;
+  border-top: 1px solid #f0ece6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf9f7;
+}
+.read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1677ff;
+  text-decoration: none;
+  transition: gap 0.18s ease;
+}
+.read-link:hover {
+  gap: 10px;
+  color: #0958d9;
+}
+
+/* ── Hero banner ────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(135deg, #0a2540 0%, #1677ff 55%, #36a6ff 100%);
+  border-radius: 16px;
+  padding: 52px 48px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: 30%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Filter chips ───────────────────────────────── */
+.filter-chip {
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid #e8e2da;
+  background: #ffffff;
+  color: #555;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.filter-chip:hover {
+  border-color: #91caff;
+  color: #1677ff;
+  background: #f0f7ff;
+}
+.filter-chip.active {
+  border-color: #1677ff;
+  color: #1677ff;
+  background: #e6f4ff;
+  font-weight: 600;
+}
+
+/* ── Search input (inside dark hero) ────────────── */
+.search-wrap .ant-input-affix-wrapper {
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+  padding: 10px 16px !important;
+  font-size: 14px !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+}
+.search-wrap .ant-input-affix-wrapper:hover,
+.search-wrap .ant-input-affix-wrapper:focus-within {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12) !important;
+}
+/* Typed text — white */
+.search-wrap .ant-input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+/* Placeholder — semi-transparent white */
+.search-wrap .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+/* Clear (×) icon */
+.search-wrap .ant-input-clear-icon {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ── Mobile Responsive Overrides ────────────────── */
+@media (max-width: 768px) {
+  .hero-banner {
+    padding: 28px 18px !important;
+    margin-bottom: 20px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  /* prevent hero tags from overflowing on mobile */
+  .hero-banner .ant-space {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .hero-banner .ant-tag {
+    white-space: normal !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
+    padding: 2px 8px !important;
+  }
+
+  .hero-banner h1,
+  .hero-banner .ant-typography h1 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hero-banner p,
+  .hero-banner .ant-typography {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* search bar full-width on mobile */
+  .search-wrap {
+    max-width: 100% !important;
+  }
+
+  /* filter chips — wrap naturally */
+  .filter-chip {
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .guide-card-body {
+    padding: 14px 16px !important;
+  }
+
+  .guide-card-footer {
+    padding: 10px 16px !important;
+  }
+
+  .guide-sidebar {
+    display: none !important;
+  }
+
+  .article-body {
+    padding: 20px 16px !important;
+  }
+
+  .article-body table {
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+
+  .article-body img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-banner {
+    padding: 22px 14px !important;
+  }
+
+  .hero-banner h1,
+  .hero-banner .ant-typography h1 {
+    font-size: 20px !important;
+  }
+}

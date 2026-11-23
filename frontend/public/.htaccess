@@ -1,0 +1,17 @@
+Options -MultiViews
+RewriteEngine On
+
+# Redirect HTTP to HTTPS (uncomment on live server)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# If the request is for an existing file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route /guides/* requests to the static shell
+RewriteRule ^guides/(.*)$ /guides/index/index.html [L]
+
+# Fallback: serve index.html for all other routes (SPA routing)
+RewriteRule ^ /index.html [L]
