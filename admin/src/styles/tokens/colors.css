@@ -1,0 +1,177 @@
+/* ============================================================
+   Vela — Color tokens (monochrome enterprise, cloned from Mill Studio)
+   Token names are Vela's; values come from the prototype's token block
+   (design/prototype/Mill Studio v5.dc.html, <style> :root and
+   [data-theme="dark"]). One deliberate addition: the blue #0054fe from the
+   prototype's sign-in screen is the link / focus / info color, as the brief
+   allows blue "only for links/info".
+
+   Two layers:
+   1. Primitive scales (--c-*)  — raw palette, never use directly in product UI
+   2. Semantic aliases (--color-*, --surface-*, --text-*, --border-*)
+      — these are what components and screens consume.
+   Dark theme overrides the semantic layer under [data-theme="dark"].
+
+   Rules (brief §8.1): white, black and grays only. Primary is a black
+   button in light and a white button in dark. Green / amber / red mark
+   status only. Blue marks links, focus and info only.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  /* ---- Primitive: Neutral (gray) ---- */
+  --c-neutral-0: #ffffff;
+  --c-neutral-50: #f8f9fa;
+  --c-neutral-100: #f1f3f5;
+  --c-neutral-200: #e9ecef;
+  --c-neutral-300: #dee2e6;
+  --c-neutral-400: #ced4da;
+  --c-neutral-500: #adb5bd;
+  --c-neutral-600: #6c757d;
+  --c-neutral-700: #495057;
+  --c-neutral-800: #343a40;
+  --c-neutral-900: #212529;
+  --c-neutral-950: #111417;
+
+  /* ---- Primitive: Primary (ink — black / near-black) ---- */
+  --c-primary-50: #f8f9fa;
+  --c-primary-100: #f1f3f5;
+  --c-primary-200: #e9ecef;
+  --c-primary-300: #dee2e6;
+  --c-primary-400: #495057;
+  --c-primary-500: #212529;
+  --c-primary-600: #16191c;
+  --c-primary-700: #0b0e11;
+  --c-primary-800: #050708;
+  --c-primary-900: #000000;
+
+  /* ---- Primitive: Accent (blue — links, focus, info only) ---- */
+  --c-accent-50: color-mix(in srgb, #0054fe 6%, #ffffff);
+  --c-accent-100: color-mix(in srgb, #0054fe 12%, #ffffff);
+  --c-accent-300: color-mix(in srgb, #0054fe 55%, #ffffff);
+  --c-accent-500: #0054fe;
+  --c-accent-600: #0054fe;
+  --c-accent-700: #0043c7;
+
+  /* ---- Primitive: Semantic hues (status only) ---- */
+  --c-success-50: #eaf5ec;
+  --c-success-500: #48bb78;
+  --c-success-600: #1e7e34;
+
+  --c-warning-50: #fff9e6;
+  --c-warning-500: #ecc94b;
+  --c-warning-600: #926800;
+
+  --c-danger-50: #fbeaec;
+  --c-danger-500: #f56565;
+  --c-danger-600: #c82333;
+
+  --c-info-50: var(--c-accent-50);
+  --c-info-500: var(--c-accent-300);
+  --c-info-600: var(--c-accent-600);
+
+  /* =========================================================
+     SEMANTIC LAYER — light theme (default)
+     ========================================================= */
+
+  /* Brand: black primary button */
+  --color-primary: var(--c-neutral-950);
+  --color-primary-hover: #2c3136;
+  --color-primary-active: var(--c-primary-900);
+  --color-primary-subtle: var(--c-neutral-100);
+  --color-on-primary: #ffffff;
+  --color-accent: var(--c-accent-600);
+
+  /* Surfaces (background layers, lowest → highest elevation) */
+  --surface-page: #f9fafb;
+  --surface-card: var(--c-neutral-0);
+  --surface-raised: var(--c-neutral-0);
+  --surface-sunken: var(--c-neutral-100);
+  --surface-inset: var(--c-neutral-100);
+  --surface-hover: rgba(33, 37, 41, 0.04);
+  --surface-active: rgba(33, 37, 41, 0.08);
+  --surface-inverse: var(--c-neutral-950);
+
+  /* Text */
+  --text-strong: var(--c-neutral-950);
+  --text-body: #2d3339;
+  --text-muted: #606870;
+  --text-subtle: #8c96a0;
+  --text-on-inverse: #ffffff;
+  --text-link: var(--c-accent-600);
+
+  /* Borders & dividers (ink at low alpha, so they sit on any surface) */
+  --border-subtle: rgba(17, 20, 23, 0.08);
+  --border-default: rgba(17, 20, 23, 0.15);
+  --border-strong: rgba(17, 20, 23, 0.3);
+  --border-focus: var(--c-accent-600);
+
+  /* Semantic status (fg / bg-subtle) */
+  --color-success: var(--c-success-600);
+  --color-success-subtle: var(--c-success-50);
+  --color-warning: var(--c-warning-600);
+  --color-warning-subtle: var(--c-warning-50);
+  --color-danger: var(--c-danger-600);
+  --color-danger-subtle: var(--c-danger-50);
+  --color-info: var(--c-info-600);
+  --color-info-subtle: var(--c-info-50);
+
+  /* Focus ring */
+  --ring-color: color-mix(in srgb, var(--c-accent-600) 35%, transparent);
+}
+
+/* =========================================================
+   SEMANTIC LAYER — dark theme
+   ========================================================= */
+[data-theme="dark"] {
+  /* Brand: white primary button */
+  --color-primary: #ffffff;
+  --color-primary-hover: var(--c-neutral-200);
+  --color-primary-active: var(--c-neutral-300);
+  --color-primary-subtle: rgba(255, 255, 255, 0.12);
+  --color-on-primary: var(--c-neutral-950);
+  --color-accent: var(--c-accent-300);
+
+  --surface-page: #0e1113;
+  --surface-card: #161a1d;
+  --surface-raised: #1f2327;
+  --surface-sunken: #121518;
+  --surface-inset: #121518;
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(255, 255, 255, 0.09);
+  --surface-inverse: var(--c-neutral-50);
+
+  --text-strong: var(--c-neutral-50);
+  --text-body: var(--c-neutral-300);
+  --text-muted: #9aa3ab;
+  --text-subtle: #68717a;
+  --text-on-inverse: var(--c-neutral-950);
+  --text-link: var(--c-accent-300);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --border-focus: var(--c-accent-300);
+
+  --color-success: var(--c-success-500);
+  --color-success-subtle: rgba(72, 187, 120, 0.15);
+  --color-warning: var(--c-warning-500);
+  --color-warning-subtle: rgba(236, 201, 75, 0.15);
+  --color-danger: var(--c-danger-500);
+  --color-danger-subtle: rgba(245, 101, 101, 0.15);
+  --color-info: var(--c-info-500);
+  --color-info-subtle: color-mix(in srgb, var(--c-accent-600) 18%, transparent);
+
+  --ring-color: color-mix(in srgb, var(--c-accent-300) 45%, transparent);
+}
+
+/* Chart ink (the reference dashboard's deep green bars and their tint). Charts only, never UI. */
+:root,
+[data-theme="light"] {
+  --chart-ink: #13683b;
+  --chart-tint: color-mix(in srgb, #13683b 32%, #ffffff);
+}
+[data-theme="dark"] {
+  --chart-ink: #3fa36b;
+  --chart-tint: color-mix(in srgb, #3fa36b 35%, #161a1d);
+}

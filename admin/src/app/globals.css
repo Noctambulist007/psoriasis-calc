@@ -1,0 +1,434 @@
+/* ============================================================
+   PAC Easy Admin — global stylesheet (Vela design system on Tailwind v4, cloned from Mill Studio)
+
+   Layers:
+   1. tokens/*.css   Vela token names (monochrome, Poppins, 6–8px radius)
+                     They are the single source of truth for every value.
+   2. @theme         Removes Tailwind's default palette/scales so only Vela
+                     values exist as utilities (bg-red-500 etc. won't compile).
+   3. @theme inline  Exposes Vela tokens as Tailwind utilities and maps
+                     shadcn's semantic names (bg-card, text-muted-foreground…)
+                     onto Vela.
+
+   Never hard-code a value here or in components — add or change a token.
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/shadcn-variants.css";
+
+@import "../styles/tokens/colors.css";
+@import "../styles/tokens/typography.css";
+@import "../styles/tokens/spacing.css";
+@import "../styles/tokens/radius.css";
+@import "../styles/tokens/shadows.css";
+@import "../styles/tokens/motion.css";
+
+/* Vela flips dark mode with <html data-theme="dark"> (set by next-themes). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Form factors (brief 8.2). Phones and tablets get the app layout (top app bar, bottom bar or
+   navigation rail); laptops and desktops get the sidebar. A touch-only screen up to 1366px wide is
+   a tablet held sideways, so it keeps the app layout too.
+     phone   under 768px
+     tablet  768–1023px, or a touch-only screen up to 1366px
+     app     phone or tablet
+     desk    everything else
+   hooks/use-form-factor.ts holds the same queries for JavaScript; change both together. */
+@custom-variant phone {
+  @media (max-width: 767.98px) {
+    @slot;
+  }
+}
+@custom-variant tablet {
+  @media (min-width: 768px) and (max-width: 1023.98px),
+    (min-width: 768px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+    @slot;
+  }
+}
+@custom-variant app {
+  @media (max-width: 1023.98px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+    @slot;
+  }
+}
+@custom-variant desk {
+  @media (min-width: 1024px) and (hover: hover),
+    (min-width: 1024px) and (pointer: fine),
+    (min-width: 1024px) and (pointer: none),
+    (min-width: 1366.02px) {
+    @slot;
+  }
+}
+
+/* Safe-area insets (notch, gesture bar) for edge-to-edge app chrome. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+/* Swipe-scrolled strips (tabs, chips) that show no scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Modern ultra-thin scrollbars for tables and panels (replaces 16px fat OS scrollbars) */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-muted) 35%, transparent) transparent;
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  }
+}
+
+/* Global ultra-thin scrollbar on any container wrapping a table */
+div:has(> table) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-muted) 35%, transparent) transparent;
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  }
+}
+
+/* A floating button on a phone, just above the bottom navigation bar. */
+@utility bottom-above-nav-bar {
+  bottom: var(--above-nav-bar);
+}
+
+@source "../**/*.{ts,tsx}";
+
+/* Fonts are loaded by next/font in apps/web (see app/layout.tsx), which
+   exposes them as CSS variables. English stack: Poppins first, so Bangla
+   names inside English UI fall through to Noto Sans Bengali. Bangla stack
+   (lang="bn"): Noto Sans Bengali first, so English codes still use Poppins.
+   Mono stays on system fonts (code only) — see tokens/typography.css. */
+:root {
+  --font-sans:
+    var(--font-poppins, "Poppins"), var(--font-noto-bengali, "Noto Sans Bengali"), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-bangla:
+    var(--font-noto-bengali, "Noto Sans Bengali"), var(--font-poppins, "Poppins"), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+/* shadcn's raw variable names, pointed at Vela, for the few places generated
+   components read them directly (e.g. var(--popover), var(--radius)). */
+:root {
+  --background: var(--surface-page);
+  --foreground: var(--text-strong);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-body);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-body);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--surface-sunken);
+  --secondary-foreground: var(--text-strong);
+  --muted: var(--surface-sunken);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--text-strong);
+  --destructive: var(--color-danger);
+  --border: var(--border-subtle);
+  --input: var(--border-default);
+  --ring: var(--border-focus);
+  --radius: var(--radius-lg);
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--text-body);
+  --sidebar-accent: var(--surface-hover);
+  --sidebar-accent-foreground: var(--text-strong);
+  --sidebar-border: var(--border-subtle);
+  --sidebar-ring: var(--border-focus);
+}
+
+/* 2 — drop Tailwind defaults that Vela replaces */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --ease-*: initial;
+}
+
+/* 3 — Vela tokens as utilities */
+@theme inline {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  /* shadcn semantic colors → Vela */
+  --color-background: var(--surface-page);
+  --color-foreground: var(--text-strong);
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--text-body);
+  --color-popover: var(--surface-raised);
+  --color-popover-foreground: var(--text-body);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--surface-sunken);
+  --color-secondary-foreground: var(--text-strong);
+  --color-muted: var(--surface-sunken);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--surface-hover);
+  --color-accent-foreground: var(--text-strong);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--border-subtle);
+  --color-input: var(--border-default);
+  --color-ring: var(--border-focus);
+
+  /* Charts are grayscale (brief §8.1): tell series apart with labels/patterns */
+  --color-chart-1: var(--color-primary);
+  --color-chart-2: var(--c-neutral-600);
+  --color-chart-3: var(--c-neutral-500);
+  --color-chart-4: var(--c-neutral-400);
+  --color-chart-5: var(--c-neutral-300);
+  --color-chart-ink: var(--chart-ink);
+  --color-chart-tint: var(--chart-tint);
+
+  --color-sidebar: var(--surface-card);
+  --color-sidebar-foreground: var(--text-body);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: var(--color-on-primary);
+  --color-sidebar-accent: var(--surface-hover);
+  --color-sidebar-accent-foreground: var(--text-strong);
+  --color-sidebar-border: var(--border-subtle);
+  --color-sidebar-ring: var(--border-focus);
+
+  /* Vela-only colors */
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-active: var(--color-primary-active);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-brand-accent: var(--color-accent);
+  --color-success: var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-warning: var(--color-warning);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-danger: var(--color-danger);
+  --color-danger-subtle: var(--color-danger-subtle);
+  --color-info: var(--color-info);
+  --color-info-subtle: var(--color-info-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-surface-page: var(--surface-page);
+  --color-surface-card: var(--surface-card);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-inverse: var(--surface-inverse);
+
+  /* text colors: text-strong, text-body, text-subtle, text-link, text-on-inverse */
+  --color-strong: var(--text-strong);
+  --color-body: var(--text-body);
+  --color-subtle: var(--text-subtle);
+  --color-link: var(--text-link);
+  --color-on-inverse: var(--text-on-inverse);
+
+  /* Modal scrim — 35% ink (prototype side-panel overlay) */
+  --color-scrim: color-mix(in srgb, var(--c-neutral-950) 35%, transparent);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-bangla: var(--font-bangla);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+
+  --font-weight-light: var(--weight-light);
+  --font-weight-normal: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --font-weight-extrabold: var(--weight-extrabold);
+
+  --text-2xs: var(--text-2xs);
+  --text-2xs--line-height: var(--leading-normal);
+  --text-xs: var(--text-xs);
+  --text-xs--line-height: var(--leading-normal);
+  --text-sm: var(--text-sm);
+  --text-sm--line-height: var(--leading-normal);
+  --text-base: var(--text-md);
+  --text-base--line-height: var(--leading-relaxed);
+  --text-md: var(--text-md);
+  --text-md--line-height: var(--leading-relaxed);
+  --text-lg: var(--text-lg);
+  --text-lg--line-height: var(--leading-snug);
+  --text-xl: var(--text-xl);
+  --text-xl--line-height: var(--leading-snug);
+  --text-2xl: var(--text-2xl);
+  --text-2xl--line-height: var(--leading-tight);
+  --text-3xl: var(--text-3xl);
+  --text-3xl--line-height: var(--leading-tight);
+  --text-4xl: var(--text-4xl);
+  --text-4xl--line-height: var(--leading-tight);
+  --text-5xl: var(--text-5xl);
+  --text-5xl--line-height: var(--leading-tight);
+  --text-6xl: var(--text-6xl);
+  --text-6xl--line-height: var(--leading-tight);
+  /* Prototype control sizes: Mill Studio v5.dc.html sets html{font-size:14px}, so its rem
+     tokens render at 0.875×. These utilities (text-control, text-control-sm, text-badge,
+     text-table, text-table-head, text-kv) pin those measured px sizes on our 16px root. */
+  --text-control-sm: var(--text-control-sm);
+  --text-control-sm--line-height: var(--leading-normal);
+  --text-badge: var(--text-badge);
+  --text-badge--line-height: var(--leading-normal);
+  --text-control: var(--text-control);
+  --text-control--line-height: var(--leading-normal);
+  --text-table-head: var(--text-table-head);
+  --text-table-head--line-height: var(--leading-normal);
+  --text-table: var(--text-table);
+  --text-table--line-height: var(--leading-normal);
+  --text-kv: var(--text-kv);
+  --text-kv--line-height: var(--leading-normal);
+
+  --leading-tight: var(--leading-tight);
+  --leading-snug: var(--leading-snug);
+  --leading-normal: var(--leading-normal);
+  --leading-relaxed: var(--leading-relaxed);
+
+  --tracking-tighter: var(--tracking-tighter);
+  --tracking-tight: var(--tracking-tight);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: var(--tracking-wide);
+  --tracking-wider: var(--tracking-wider);
+
+  /* Shape & elevation */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-4xl: var(--radius-4xl);
+  --radius-panel: var(--radius-panel);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-inset: var(--shadow-inset);
+  --shadow-focus: var(--shadow-focus);
+
+  /* Spacing — Tailwind's 0.25rem step already equals Vela's 4px grid.
+     Named control heights: h-control-sm / h-control-md / h-control-lg */
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-lg: var(--control-lg);
+  --spacing-app-bar: var(--app-bar-height);
+  --spacing-nav-bar: var(--nav-bar-height);
+  --spacing-nav-rail: var(--nav-rail-width);
+
+  /* Motion */
+  --ease-standard: var(--ease-standard);
+  --ease-out: var(--ease-out);
+  --ease-in: var(--ease-in);
+  --ease-in-out: var(--ease-in-out);
+}
+
+/* App layout on a phone: the page's primary action (PageHeader's last action, when it is a
+   default-variant Button) becomes an extended floating action button above the bottom
+   navigation bar. It's the same element, so its label, icon and handler don't change. Unlayered,
+   so it wins over the Button's own size utilities. */
+[data-slot="page-header-actions"] > [data-slot="button"][data-variant="default"]:last-child {
+  @variant phone {
+    @apply fixed right-4 bottom-above-nav-bar z-40 h-14 gap-3 rounded-2xl px-5 text-sm shadow-lg;
+    & svg {
+      @apply size-5;
+    }
+  }
+}
+
+/* Vela base — mirrors tokens/base.css from the design system */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Touch feedback comes from each control's pressed state, not the browser's grey flash. */
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background font-sans text-body;
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+  }
+  /* Bangla UI (<html lang="bn"> or any lang="bn" element): Bengali-first
+     stack and taller lines so conjuncts never clip */
+  [lang|="bn"],
+  [lang|="bn"] body {
+    font-family: var(--font-bangla);
+    line-height: var(--type-body-leading-bangla);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply leading-tight font-semibold tracking-tight text-strong;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    @apply font-mono;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 24%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

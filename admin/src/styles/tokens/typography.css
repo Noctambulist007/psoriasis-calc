@@ -1,0 +1,78 @@
+/* ============================================================
+   Vela — Typography tokens
+   Mill Studio prototype 2 / brief §8.1: Poppins (English) + Noto Sans
+   Bengali (Bangla), nothing else. Only weights 400 / 500 / 600 are loaded.
+   Scale: 12 caption · 14 body · 16 section · 20 stat · 24 page title.
+   Numbers use tabular-nums in the sans font, never a second font.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  /* apps/web overrides these with the next/font variables (see globals.css). */
+  --font-sans: "Poppins", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: "Noto Sans Bengali", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  /* No web mono font: code only, never numbers or money. */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  --font-display: var(--font-sans);
+
+  /* ---- Weights ---- */
+  --weight-light: 300; /* not loaded — avoid */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700; /* not loaded — avoid */
+  --weight-extrabold: 800; /* not loaded — avoid */
+
+  /* ---- Font sizes (rem; base 16px) ---- */
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 — base body */
+  --text-md: 1rem; /* 16 — section heading */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.25rem; /* 20 — stat value */
+  --text-2xl: 1.5rem; /* 24 — page title */
+  --text-3xl: 2rem; /* 32 — display */
+  --text-4xl: 3rem; /* 48 */
+  --text-5xl: 3.75rem; /* 60 */
+  --text-6xl: 4.5rem; /* 72 */
+
+  /* Prototype 2 renders its rem tokens on a 14px root, so its controls are smaller
+     than the 16px-root scale above. These pin the measured sizes. */
+  --text-control-sm: 0.65625rem; /* 10.5 — .vela-btn--sm, .vela-input--sm (toolbar, pager) */
+  --text-badge: 0.71875rem; /* 11.5 — .vela-badge, tab counts */
+  --text-control: 0.765625rem; /* 12.25 — .vela-btn, .vela-input, .vela-field__label, .vela-tab */
+  --text-table-head: 0.78125rem; /* 12.5 — list column headers */
+  --text-table: 0.8125rem; /* 13 — list cells, stat labels, pager, menus */
+  --text-kv: 0.84375rem; /* 13.5 — panel key/value rows, dialog body */
+
+  /* ---- Line heights ---- */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5; /* English body */
+  --leading-relaxed: 1.65; /* Bangla body */
+
+  /* ---- Letter spacing ---- */
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.08em;
+
+  /* ---- Semantic role aliases ---- */
+  --type-display-size: var(--text-3xl);
+  --type-display-weight: var(--weight-semibold);
+  --type-display-leading: var(--leading-tight);
+  --type-display-tracking: var(--tracking-tighter);
+
+  --type-h1-size: var(--text-2xl);
+  --type-h2-size: var(--text-lg);
+  --type-h3-size: var(--text-md);
+  --type-h4-size: var(--text-sm);
+
+  --type-body-size: var(--text-sm);
+  --type-body-leading: var(--leading-normal);
+  --type-body-leading-bangla: var(--leading-relaxed);
+  --type-small-size: var(--text-sm);
+  --type-caption-size: var(--text-xs);
+  --type-overline-tracking: var(--tracking-wider);
+}

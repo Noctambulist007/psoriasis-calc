@@ -1,0 +1,21 @@
+/* ============================================================
+   Vela — Radius tokens (Mill Studio prototype 2)
+   Tight, enterprise rounding: 6–8px on controls and cards (brief §8.1,
+   prototype .vela-btn / .vela-input 6px, .vela-badge 4px).
+   No pill-shaped buttons; pill is for switches, progress and avatars.
+   ============================================================ */
+
+:root {
+  --radius-none: 0;
+  --radius-xs: 2px; /* checkboxes, link focus outline */
+  --radius-sm: 4px; /* badges, inner tabs, tiny controls */
+  --radius-md: 6px; /* default control / input / button */
+  --radius-lg: 8px; /* cards, panels, popovers, menus */
+  --radius-xl: 12px; /* dialogs and large surfaces */
+  --radius-2xl: 16px; /* rare, oversized surfaces; the app content sheet */
+  --radius-3xl: 20px; /* app shell: account card sections, mobile drawer, palette */
+  --radius-4xl: 28px; /* app shell: the account card */
+  --radius-panel: 24px; /* side panel's leading corners (prototype 24px 0 0 24px) */
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+}
